@@ -1,0 +1,24 @@
+services:
+  db:
+    container_name: pg-school
+    image: postgres:15
+    restart: always
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: archer
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  adminer:
+    container_name: adminer-ui
+    image: adminer
+    restart: always
+    ports:
+      - '8080:8080'
+    depends_on:
+          - db
+volumes:
+  postgres_data:
